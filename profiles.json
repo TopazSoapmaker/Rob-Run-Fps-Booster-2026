@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "default_profile": "balanced",
+  "profiles": {
+    "low-end": {
+      "label": "Low-end",
+      "target": "GTX 1050 / integrated",
+      "priority": "high",
+      "background_services": "disabled",
+      "shader_cache_mb": 256,
+      "frame_pacing": false,
+      "gpu_scheduling": true,
+      "visual_effects": "minimum"
+    },
+    "balanced": {
+      "label": "Balanced",
+      "target": "GTX 1660 — RTX 3060",
+      "priority": "above-normal",
+      "background_services": "unchanged",
+      "shader_cache_mb": 1024,
+      "frame_pacing": true,
+      "gpu_scheduling": true,
+      "visual_effects": "unchanged"
+    },
+    "max": {
+      "label": "Max",
+      "target": "RTX 3070+",
+      "priority": "normal",
+      "background_services": "unchanged",
+      "shader_cache_mb": 2048,
+      "frame_pacing": true,
+      "gpu_scheduling": true,
+      "visual_effects": "unchanged"
+    }
+  }
+}
