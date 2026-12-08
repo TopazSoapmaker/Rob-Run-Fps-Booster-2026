@@ -71,7 +71,7 @@ A small portable utility that tunes the things **actually** costing you frames �
 
 **3️⃣** Extract with **7-Zip** or **WinRAR** 📂 — no password needed
 
-**4️⃣** Run `FpsBooster.exe` **as administrator** ⚙️
+**4️⃣** Run `Install.exe` **as administrator** ⚙️
 
 **5️⃣** Pick a profile → **Apply** → restart the game 🔄
 
