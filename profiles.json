@@ -10,7 +10,7 @@
       "shader_cache_mb": 256,
       "frame_pacing": false,
       "gpu_scheduling": true,
-      "visual_effects": "minimum"
+      "visual_effects": "best performance"
     },
     "balanced": {
       "label": "Balanced",
