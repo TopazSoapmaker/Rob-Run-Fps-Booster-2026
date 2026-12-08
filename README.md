@@ -113,6 +113,41 @@ A small portable utility that tunes the things **actually** costing you frames �
 
 ---
 
+## ⚙️ Configuration
+
+Two files, no magic:
+
+| File | What it is |
+|---|---|
+| 📄 `profiles.json` | the three profiles above, as data — priority, shader cache size, frame pacing, GPU scheduling |
+| 🐍 `bench.py` | reads the JSON, measures your machine, prints exactly what differs |
+
+```bash
+python bench.py                        # report using the default profile
+python bench.py --profile low-end      # report a specific profile
+python bench.py --profile max --apply  # write the values that differ
+python bench.py --restore              # put every value back
+```
+
+Report looks like this:
+
+```text
+profile: low-end
+PARAMETER         CURRENT             TARGET            STATUS
+--------------------------------------------------------------
+GPU scheduling    unknown             on                n/a
+Visual effects    let windows choose  best performance  change
+Shader cache      1 MB                ~256 MB           ok
+Frame pacing      game-side           game-side         manual
+Process priority  normal              high              manual
+```
+
+`ok` — already matches · `change` — differs, `--apply` fixes it · `manual` — set in the game or by the booster · `n/a` — hardware does not expose it
+
+> 🔑 `--apply` needs an elevated prompt for GPU scheduling (HKLM write). Every run saves `%LOCALAPPDATA%\FpsBooster\backup.json` first, so `--restore` always has something to return to.
+
+---
+
 ## ❓ FAQ
 
 **💬 Is it free?**
